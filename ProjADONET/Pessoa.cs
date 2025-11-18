@@ -13,6 +13,7 @@ namespace ProjADONET
         public string Cpf { get; private set; }
         public DateOnly DataNascimento { get; private set; }
         public List<Telefone> Telefones { get; private set; } = new List<Telefone>();
+        public List<Endereco> Enderecos { get; private set; } = new List<Endereco>();
 
         public Pessoa(string nome, string cpf, DateOnly dataNascimento)
         {
@@ -28,7 +29,12 @@ namespace ProjADONET
 
         public override string ToString()
         {
-            return $"Id: {Id}\nNome: {Nome}\nCpf: {Cpf}\nData Nascimento: {DataNascimento}";
+            string pessoa = $"Id: {Id}\nNome: {Nome}\nCpf: {Cpf}\nData Nascimento: {DataNascimento}";
+            foreach (var telefone in Telefones)
+                pessoa += "\n" + telefone;
+            foreach (var endereco in Enderecos)
+                pessoa += "\n" + endereco;
+            return pessoa;
         }
     }
 }
